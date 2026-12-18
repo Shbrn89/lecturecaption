@@ -1,0 +1,40 @@
+update,audio_end,infer_seconds,rtf,buffer_seconds,backlog,new_committed,n_partial,final,raw_text,committed_text,partial_text,dropped_text,prompt
+0,1.0,0.0652,0.0652,1.0,0.0001,0,0,0,,,,,
+1,2.0,0.0038,0.0019,2.0,0.0001,0,0,0,,,,,
+2,3.0,0.181,0.0724,2.5,0.0001,0,1,0,Hello,,Hello,,
+3,4.0,0.1986,0.0567,3.5,0.0001,1,4,0,"Hello, my name is Sobirin.","Hello,",my name is Sobirin.,,
+4,5.0,0.1992,0.0443,4.5,0.0001,4,0,0,"Hello, my name is Sobirin.",my name is Sobirin.,,"Hello,",
+5,6.0,0.2049,0.0373,5.5,0.0001,0,1,0,"Hello, my name is Sobirin. Hello.",,Hello.,"Hello, my name is Sobirin.",
+6,7.0,0.2063,0.0317,6.5,0.0001,1,0,0,"Hello, my name is Sobirin. Hello.",Hello.,,"Hello, my name is Sobirin.",
+7,8.0,0.2211,0.0295,7.5,0.0001,0,3,0,"Hello, my name is Sobirin. Hello, how are you?",,how are you?,"Hello, my name is Sobirin. Hello,",
+8,9.0,0.2186,0.0257,8.5,0.0001,3,1,0,"Hello, my name is Sobirin. Hello, how are you today?",how are you,today?,"Hello, my name is Sobirin. Hello,",
+9,10.0,0.2281,0.024,9.5,0.0001,1,2,0,"Hello, my name is Sobirin. Hello, how are you today? I'm fine.",today?,I'm fine.,"Hello, my name is Sobirin. Hello, how are you",
+10,11.0,0.2296,0.0219,10.5,0.0001,2,0,0,"Hello, my name is Sobirin. Hello, how are you today? I'm fine.",I'm fine.,,"Hello, my name is Sobirin. Hello, how are you today?",
+11,12.0,0.1886,0.1172,1.61,0.0001,0,4,0,nice to meet you.,,nice to meet you.,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine."
+12,13.0,0.1898,0.0727,2.61,0.0001,4,0,0,Nice to meet you.,Nice to meet you.,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine."
+13,14.0,0.2072,0.0574,3.61,0.0001,0,0,0,Nice to meet you. Nice to meet you.,,,Nice to meet you. Nice to meet you.,"Hello, my name is Sobirin. Hello. how are you today? I'm fine."
+14,15.0,0.193,0.0772,2.5,0.0001,0,1,0,Nice to meet you too.,,too.,Nice to meet you,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you."
+15,16.0,0.1936,0.0553,3.5,0.0001,1,0,0,Nice to meet you too.,too.,,Nice to meet you,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you."
+16,17.0,0.1987,0.0442,4.5,0.0001,0,1,0,Nice to meet you too. Hello.,,Hello.,Nice to meet you too.,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you."
+17,18.0,0.2147,0.039,5.5,0.0001,1,0,0,Nice to meet you too. Hello.,Hello.,,Nice to meet you too.,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you."
+18,19.0,0.2018,0.031,6.5,0.0001,0,0,0,Nice to meet you too. Hello.,,,Nice to meet you too. Hello.,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you."
+19,20.0,0.1904,0.0761,2.5,0.0001,0,4,0,How are you today?,,How are you today?,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello."
+20,21.0,0.1913,0.0547,3.5,0.0001,4,0,0,How are you today?,How are you today?,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello."
+21,22.0,0.1928,0.0428,4.5,0.0001,0,0,0,How are you today?,,,How are you today?,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello."
+22,23.0,0.1942,0.0777,2.5,0.0001,0,2,0,I'm fine.,,I'm fine.,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today?"
+23,24.0,0.1939,0.0554,3.5,0.0001,2,1,0,I'm fine. Thanks.,I'm fine.,Thanks.,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today?"
+24,25.0,0.1983,0.0441,4.5,0.0001,1,0,0,I'm fine. Thanks.,Thanks.,,I'm fine.,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today?"
+25,26.0,0.2133,0.0388,5.5,0.0001,0,2,0,I'm fine. Thanks. And you?,,And you?,I'm fine. Thanks.,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today?"
+26,27.0,0.2152,0.0331,6.5,0.0002,2,0,0,I'm fine. Thanks. And you?,And you?,,I'm fine. Thanks.,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today?"
+27,28.0,0.2155,0.0287,7.5,0.0001,0,0,0,I'm fine. Thanks. And you?,,,I'm fine. Thanks. And you?,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today?"
+28,29.0,0.2062,0.0825,2.5,0.0001,0,3,0,What's your name?,,What's your name?,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you?"
+29,30.0,0.2012,0.0575,3.5,0.0001,3,0,0,What's your name?,What's your name?,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you?"
+30,31.0,0.2032,0.0452,4.5,0.0001,0,0,0,What's your name?,,,What's your name?,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you?"
+31,32.0,0.0045,0.0018,2.5,0.0001,0,0,0,,,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you? What's your name?"
+32,33.0,0.0045,0.0018,2.5,0.0001,0,0,0,,,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you? What's your name?"
+33,34.0,0.1841,0.0737,2.5,0.0001,0,1,0,Bye.,,Bye.,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you? What's your name?"
+34,35.0,0.1856,0.053,3.5,0.0001,1,0,0,Bye.,Bye.,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you? What's your name?"
+35,36.0,0.1865,0.0415,4.5,0.0001,0,0,0,Bye.,,,Bye.,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you? What's your name?"
+36,37.0,0.0044,0.0017,2.5,0.0001,0,0,0,,,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you? What's your name? Bye."
+37,38.0,0.0047,0.0019,2.5,0.0001,0,0,0,,,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you? What's your name? Bye."
+38,38.5,0.004,0.002,2.0,0.2226,0,0,1,,,,,"Hello, my name is Sobirin. Hello. how are you today? I'm fine. Nice to meet you. too. Hello. How are you today? I'm fine. Thanks. And you? What's your name? Bye."

@@ -1,0 +1,58 @@
+{
+  "config": {
+    "sample_rate": 16000,
+    "chunk_ms": 100,
+    "input_device": null,
+    "hop_s": 1.0,
+    "max_buffer_s": 15.0,
+    "trim_after_s": 10.0,
+    "silence_keep_s": 1.5,
+    "prompt_chars": 200,
+    "overlap_tol_s": 0.5,
+    "model_name": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "language": "en",
+    "beam_size": 1,
+    "use_vad": true,
+    "vad_min_silence_ms": 500,
+    "vad_threshold": null,
+    "hallucination_silence_s": null
+  },
+  "n_updates": 17,
+  "infer_seconds": {
+    "n": 16,
+    "mean": 0.007,
+    "median": 0.004,
+    "p95": 0.016,
+    "max": 0.051
+  },
+  "rtf": {
+    "n": 16,
+    "mean": 0.005,
+    "median": 0.002,
+    "p95": 0.014,
+    "max": 0.051
+  },
+  "backlog_seconds": {
+    "n": 16,
+    "mean": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+  },
+  "buffer_seconds": {
+    "n": 16,
+    "mean": 2.375,
+    "median": 2.5,
+    "p95": 2.5,
+    "max": 2.5
+  },
+  "fraction_updates_faster_than_hop": 1.0,
+  "first_partial_latency_seconds": null,
+  "word_display_latency_seconds": null,
+  "word_commit_latency_seconds": null,
+  "dropped_chunks": 0,
+  "overflows": 0,
+  "transcript": ""
+}

@@ -1,0 +1,67 @@
+{
+  "config": {
+    "sample_rate": 16000,
+    "chunk_ms": 100,
+    "input_device": null,
+    "hop_s": 1.0,
+    "max_buffer_s": 15.0,
+    "trim_after_s": 10.0,
+    "silence_keep_s": 1.5,
+    "prompt_chars": 200,
+    "model_name": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "language": "en",
+    "beam_size": 1,
+    "use_vad": true,
+    "vad_min_silence_ms": 500
+  },
+  "n_updates": 40,
+  "infer_seconds": {
+    "n": 39,
+    "mean": 0.181,
+    "median": 0.189,
+    "p95": 0.205,
+    "max": 0.208
+  },
+  "rtf": {
+    "n": 39,
+    "mean": 0.05,
+    "median": 0.043,
+    "p95": 0.077,
+    "max": 0.181
+  },
+  "backlog_seconds": {
+    "n": 39,
+    "mean": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+  },
+  "buffer_seconds": {
+    "n": 39,
+    "mean": 4.269,
+    "median": 4.0,
+    "p95": 7.6,
+    "max": 9.5
+  },
+  "fraction_updates_faster_than_hop": 1.0,
+  "first_partial_latency_seconds": 0.552,
+  "word_display_latency_seconds": {
+    "n": 35,
+    "mean": 0.652,
+    "median": 0.602,
+    "p95": 1.279,
+    "max": 2.705
+  },
+  "word_commit_latency_seconds": {
+    "n": 35,
+    "mean": 1.594,
+    "median": 1.59,
+    "p95": 2.021,
+    "max": 2.705
+  },
+  "dropped_chunks": 0,
+  "overflows": 0,
+  "transcript": "Hello, welcome back to my channel Where are you? How are you today? I'm fine Where are you today? Yeah this is holiday, you know holiday? Yeah holiday is funny Happiness and then Worth it"
+}

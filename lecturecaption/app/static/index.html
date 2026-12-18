@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LectureCaption</title>
+<style>
+@font-face {
+  font-family: "Literata";
+  src: url("/static/fonts/literata-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/static/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/static/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #e8edef;
+  --panel: #f7f9f9;
+  --ink: #13222a;
+  --muted: #4f636c;
+  --tentative: #5a7380;
+  --line: #c5d1d6;
+  --focus: #2150e0;
+  --live: #d6284a;
+  --on-live: #ffffff;
+  --cap-size: 30px;
+  --ui: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --read: "Literata", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e161a;
+    --panel: #141f25;
+    --ink: #e6eef1;
+    --muted: #9bb0b9;
+    --tentative: #8aa4af;
+    --line: #26363f;
+    --focus: #8ea8ff;
+    --live: #ff5c7a;
+    --on-live: #1d0a10;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.45;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- bilah atas ---------- */
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.01em; }
+.bar-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
+.mic select {
+  font: inherit; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; max-width: 260px;
+}
+.status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.status[data-state="listening"] .dot { background: var(--live); animation: pulse 1.6s ease-in-out infinite; }
+.status[data-state="saving"] .dot { background: var(--tentative); }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 4.2ch; text-align: right; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+/* ---------- area utama ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  min-height: 0;
+}
+.reader { position: relative; min-height: 0; background: var(--panel); }
+.scroller {
+  height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: 32px clamp(20px, 5vw, 72px) 56px;
+}
+.row {
+  display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); column-gap: 8px;
+  max-width: 46rem; padding: 0 0 22px;
+}
+.ts {
+  font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted);
+  padding-top: calc(var(--cap-size) * 0.42);
+}
+.txt {
+  margin: 0; font-family: var(--read); font-size: var(--cap-size); line-height: 1.38;
+  font-weight: 420; letter-spacing: -0.003em; overflow-wrap: anywhere;
+}
+.txt .p {
+  color: var(--tentative);
+  text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+}
+.caret {
+  display: none; width: 2px; height: 0.95em; margin-left: 3px; vertical-align: -0.12em;
+  background: var(--ink); animation: blink 1.1s steps(1) infinite;
+}
+body[data-state="listening"] .caret { display: inline-block; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.empty { max-width: 34rem; padding-top: 8vh; }
+.empty p { margin: 0 0 10px; }
+.empty .lead { font-family: var(--read); font-size: 26px; line-height: 1.3; }
+.empty .sub { color: var(--muted); }
+
+.jump {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  font: inherit; font-weight: 700; color: var(--panel); background: var(--ink);
+  border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer;
+}
+
+/* ---------- panel samping ---------- */
+.rail {
+  border-left: 1px solid var(--line);
+  padding: 24px 22px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 26px;
+}
+.rail h2 { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+.readout { margin: 0; display: grid; gap: 0; }
+.readout > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.readout dt { color: var(--muted); }
+.readout dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.legend { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.size { display: grid; gap: 8px; }
+.size label { display: flex; justify-content: space-between; color: var(--muted); }
+.size input[type="range"] { width: 100%; accent-color: var(--ink); }
+.facts { margin: 0; font-size: 14px; color: var(--muted); }
+.facts + .facts { margin-top: 8px; }
+
+/* ---------- kontrol bawah ---------- */
+.controls {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 24px; border-top: 1px solid var(--line);
+}
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border-radius: 6px; padding: 11px 20px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink);
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--ink); color: var(--panel); border-color: var(--ink); min-width: 11.5rem; }
+.btn.primary[data-mode="stop"] { background: var(--live); border-color: var(--live); color: var(--on-live); }
+.hint { margin-left: auto; color: var(--muted); font-size: 14px; }
+
+.toast {
+  position: fixed; right: 24px; bottom: 84px; max-width: 26rem;
+  background: var(--ink); color: var(--panel); border-radius: 6px; padding: 12px 16px;
+  font-size: 15px;
+}
+.toast[data-kind="error"] { background: var(--live); color: var(--on-live); }
+
+/* ---------- layar sempit ---------- */
+@media (max-width: 860px) {
+  body { grid-template-rows: auto auto auto; height: auto; min-height: 100%; }
+  .layout { grid-template-columns: 1fr; }
+  .scroller { height: 56vh; padding: 20px 16px 48px; }
+  .rail { border-left: 0; border-top: 1px solid var(--line); padding: 18px 16px; }
+  .readout { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .bar, .controls { padding-left: 16px; padding-right: 16px; }
+  .bar { flex-wrap: wrap; row-gap: 10px; }
+  .bar-right { width: 100%; justify-content: space-between; gap: 12px; }
+  .mic { order: 3; flex: 1 1 100%; }
+  .mic select { width: 100%; max-width: none; }
+  .controls { position: sticky; bottom: 0; z-index: 2; background: var(--bg); }
+  .btn.primary { flex: 1 1 auto; min-width: 0; }
+  .row { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status[data-state="listening"] .dot, .caret { animation: none; }
+}
+</style>
+</head>
+<body data-state="connecting">
+
+<header class="bar">
+  <h1 class="brand">LectureCaption</h1>
+  <div class="bar-right">
+    <label class="mic">
+      <span class="sr">Mikrofon</span>
+      <select id="device"><option value="">Mikrofon bawaan sistem</option></select>
+    </label>
+    <div class="status" id="status" data-state="connecting" role="status">
+      <span class="dot" aria-hidden="true"></span><span id="statusText">Menghubungkan</span>
+    </div>
+    <time class="clock" id="clock" aria-label="Durasi audio">00:00</time>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="reader" aria-label="Transkrip langsung">
+    <div class="scroller" id="scroller" role="log" aria-live="off" tabindex="0">
+      <div id="rows"></div>
+      <div class="empty" id="empty">
+        <p class="lead">Tekan Mulai merekam, lalu bicara.</p>
+        <p class="sub">Teks muncul selagi Anda berbicara. Kata yang masih bisa berubah ditandai garis titik-titik.</p>
+        <p class="sub">Model berjalan di komputer ini. Audio tidak dikirim ke internet.</p>
+      </div>
+    </div>
+    <button class="jump" id="jump" hidden>Ke teks terbaru</button>
+  </section>
+
+  <aside class="rail" aria-label="Pengukuran dan tampilan">
+    <section>
+      <h2>Responsivitas</h2>
+      <dl class="readout">
+        <div><dt>Teks muncul</dt><dd id="mDisplay">–</dd></div>
+        <div><dt>Teks stabil</dt><dd id="mStable">–</dd></div>
+        <div><dt>Proses model</dt><dd id="mInfer">–</dd></div>
+        <div><dt>Audio diproses</dt><dd id="mBuffer">–</dd></div>
+      </dl>
+      <p class="legend">Muncul: kata tampil setelah selesai diucapkan. Stabil: kata tidak akan berubah lagi. Nilai tengah dari 10 kata terakhir.</p>
+    </section>
+    <section class="size">
+      <h2>Tampilan</h2>
+      <label for="size"><span>Ukuran huruf</span><span id="sizeVal">30</span></label>
+      <input type="range" id="size" min="20" max="56" step="2" value="30">
+    </section>
+    <section>
+      <p class="facts" id="info">Memuat info model…</p>
+      <p class="facts">Setiap sesi tersimpan otomatis di folder results/sessions.</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="controls">
+  <button class="btn primary" id="toggle" data-mode="start" disabled>Mulai merekam</button>
+  <button class="btn" id="clear" disabled>Bersihkan</button>
+  <button class="btn" id="download" disabled>Unduh transkrip</button>
+  <span class="hint">Spasi: mulai atau berhenti</span>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    rows: $('rows'), empty: $('empty'), scroller: $('scroller'), jump: $('jump'),
+    status: $('status'), statusText: $('statusText'), clock: $('clock'),
+    toggle: $('toggle'), clear: $('clear'), download: $('download'), device: $('device'),
+    size: $('size'), sizeVal: $('sizeVal'),
+    mDisplay: $('mDisplay'), mStable: $('mStable'), mInfer: $('mInfer'), mBuffer: $('mBuffer'),
+    info: $('info'), toast: $('toast'),
+  };
+  const STATE_TEXT = { connecting: 'Menghubungkan', ready: 'Siap', listening: 'Mendengarkan', saving: 'Menyimpan sesi' };
+  const CLOSES_SENTENCE = /[.?!]["')\]]*$/;
+
+  let ws = null, state = 'connecting';
+  let sentences = [];            // kalimat yang sudah selesai: {t, text}
+  let live = null;               // baris yang sedang berjalan: {row, ts, c, p, caret, words, t}
+  let toastTimer = null;
+
+  /* ---------- util ---------- */
+  const mmss = (s) => {
+    s = Math.max(0, Math.floor(s));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  };
+  const num = (v, d) => v == null ? '–' : v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' s';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const atBottom = () => el.scroller.scrollHeight - el.scroller.scrollTop - el.scroller.clientHeight < 80;
+  const toBottom = () => el.scroller.scrollTo({ top: el.scroller.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' });
+
+  function showToast(text, kind) {
+    el.toast.textContent = text;
+    el.toast.dataset.kind = kind || 'info';
+    el.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, 7000);
+  }
+
+  /* ---------- transkrip ---------- */
+  function ensureLive(t) {
+    if (live) return live;
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<time class="ts"></time><p class="txt"><span class="c"></span><span class="p"></span><i class="caret" aria-hidden="true"></i></p>';
+    live = { row, ts: row.querySelector('.ts'), c: row.querySelector('.c'), p: row.querySelector('.p'),
+             caret: row.querySelector('.caret'), words: [], t };
+    live.ts.textContent = mmss(t);
+    el.rows.appendChild(row);
+    el.empty.hidden = true;
+    return live;
+  }
+  function closeLive() {
+    if (!live) return;
+    live.p.remove(); live.caret.remove();
+    sentences.push({ t: live.t, text: live.words.join(' ') });
+    live = null;
+  }
+  function addCommitted(word) {
+    const l = ensureLive(word.s);
+    l.words.push(word.w);
+    l.c.textContent = l.words.join(' ');
+    if (CLOSES_SENTENCE.test(word.w)) closeLive();
+  }
+  function setPartial(list) {
+    if (!list.length) { if (live) live.p.textContent = ''; return; }
+    const l = ensureLive(list[0].s);
+    l.p.textContent = (l.words.length ? ' ' : '') + list.map((x) => x.w).join(' ');
+  }
+  function rebuild(words) {
+    el.rows.innerHTML = '';
+    sentences = []; live = null;
+    el.empty.hidden = words.length > 0;
+    words.forEach(addCommitted);
+  }
+  function transcriptText() {
+    const all = sentences.slice();
+    if (live && live.words.length) all.push({ t: live.t, text: live.words.join(' ') });
+    return all.map((s) => '[' + mmss(s.t) + '] ' + s.text).join('\n') + '\n';
+  }
+
+  /* ---------- keadaan ---------- */
+  function setState(next) {
+    const wasListening = state === 'listening';
+    state = next;
+    document.body.dataset.state = next;
+    el.status.dataset.state = next;
+    el.statusText.textContent = STATE_TEXT[next] || next;
+    const ready = next === 'ready', listening = next === 'listening';
+    el.toggle.disabled = !(ready || listening);
+    el.toggle.dataset.mode = listening ? 'stop' : 'start';
+    el.toggle.textContent = listening ? 'Berhenti' : 'Mulai merekam';
+    el.clear.disabled = !ready;
+    el.device.disabled = !ready;
+    el.download.disabled = !ready;
+    if (next === 'listening' && !wasListening) resetMetrics();
+  }
+  function resetMetrics() {
+    el.mDisplay.textContent = el.mStable.textContent = el.mInfer.textContent = el.mBuffer.textContent = '–';
+  }
+
+  function applyUpdate(m) {
+    const stick = atBottom();
+    m.new.forEach(addCommitted);
+    setPartial(m.partial);
+    if (m.final) closeLive();
+    el.clock.textContent = mmss(m.audio_end);
+    el.mDisplay.textContent = num(m.display_latency, 1);
+    el.mStable.textContent = num(m.commit_latency, 1);
+    // Update penutup (final) memproses sisa buffer hening: angkanya tidak mewakili kerja model
+    // saat bicara, jadi jangan timpa nilai terakhir yang bermakna.
+    if (!m.final) {
+      el.mInfer.textContent = num(m.infer, 2);
+      el.mBuffer.textContent = num(m.buffer, 1);
+    }
+    el.download.disabled = false;
+    if (stick) toBottom(); else el.jump.hidden = false;
+  }
+
+  function onMessage(m) {
+    switch (m.type) {
+      case 'snapshot':
+        rebuild(m.words || []);
+        el.clock.textContent = mmss(m.audio_end || 0);
+        setState(m.state);
+        el.download.disabled = !(m.words && m.words.length) || m.state !== 'ready';
+        el.clear.disabled = m.state !== 'ready' || !(m.words && m.words.length);
+        break;
+      case 'status': setState(m.state); break;
+      case 'update': applyUpdate(m); break;
+      case 'stopped':
+        closeLive();
+        if (m.error) showToast('Perekaman gagal: ' + m.error, 'error');
+        else if (m.saved) showToast('Sesi tersimpan di ' + m.saved);
+        el.clear.disabled = false;
+        break;
+      case 'error': showToast(m.message, 'error'); break;
+    }
+  }
+
+  /* ---------- koneksi ---------- */
+  function connect() {
+    ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+    ws.onmessage = (e) => onMessage(JSON.parse(e.data));
+    ws.onclose = () => { setState('connecting'); setTimeout(connect, 1500); };
+  }
+  const send = (obj) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); };
+
+  /* ---------- kontrol ---------- */
+  function toggle() {
+    if (state === 'ready') {
+      const v = el.device.value;
+      send({ type: 'start', device: v === '' ? null : Number(v) });
+    } else if (state === 'listening') {
+      send({ type: 'stop' });
+    }
+  }
+  el.toggle.addEventListener('click', toggle);
+  el.clear.addEventListener('click', () => send({ type: 'clear' }));
+  el.download.addEventListener('click', () => {
+    const blob = new Blob([transcriptText()], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    const d = new Date(), p = (n) => String(n).padStart(2, '0');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'transkrip-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  el.jump.addEventListener('click', () => { toBottom(); el.jump.hidden = true; });
+  el.scroller.addEventListener('scroll', () => { if (atBottom()) el.jump.hidden = true; });
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); toggle(); }
+  });
+
+  function applySize(v) {
+    document.documentElement.style.setProperty('--cap-size', v + 'px');
+    el.sizeVal.textContent = v;
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('capSize'); } catch (e) { /* penyimpanan diblokir: abaikan */ }
+  if (saved) el.size.value = saved;
+  applySize(el.size.value);
+  el.size.addEventListener('input', () => {
+    applySize(el.size.value);
+    try { localStorage.setItem('capSize', el.size.value); } catch (e) { /* abaikan */ }
+  });
+
+  /* ---------- info awal ---------- */
+  fetch('/api/status').then((r) => r.json()).then((s) => {
+    const gpu = s.device === 'cuda' ? 'GPU' : 'CPU';
+    el.info.textContent = 'Model ' + s.model + ' di ' + gpu + ' (' + s.compute_type + '), bahasa ' + s.language +
+      ', pembaruan tiap ' + s.hop_s.toLocaleString('id-ID') + ' detik.';
+  }).catch(() => { el.info.textContent = ''; });
+  fetch('/api/devices').then((r) => r.json()).then((d) => {
+    (d.devices || []).forEach((dev) => {
+      const o = document.createElement('option');
+      o.value = dev.index; o.textContent = dev.name;
+      el.device.appendChild(o);
+    });
+  }).catch(() => {});
+
+  connect();
+})();
+</script>
+</body>
+</html>
