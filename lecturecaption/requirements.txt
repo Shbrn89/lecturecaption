@@ -1,8 +1,0 @@
-# Inti aplikasi
-faster-whisper
-numpy
-sounddevice
-fastapi
-uvicorn[standard]
-# PyTorch (build CUDA) dipasang terpisah, lihat README / pytorch.org/get-started/locally
-# Tahap 5 (evaluasi WER) akan menambah: jiwer
