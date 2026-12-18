@@ -1,0 +1,69 @@
+{
+  "steps": {
+    "1. Sistem & GPU": {
+      "status": "PASS",
+      "python": "3.12.3",
+      "os": "Windows-11-10.0.26300-SP0",
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5060",
+        "driver": "617.42",
+        "vram_total_mb": 8151,
+        "vram_used_mb": 756
+      }
+    },
+    "2. PyTorch + CUDA": {
+      "status": "PASS",
+      "torch": "2.11.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce RTX 5060",
+      "compute_capability": "sm_120",
+      "supported_arch_in_this_build": [
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ]
+    },
+    "3. CTranslate2 + CUDA": {
+      "status": "PASS",
+      "ctranslate2": "4.9.3",
+      "cuda_devices": 1,
+      "cuda_compute_types": [
+        "bfloat16",
+        "float16",
+        "float32",
+        "int8",
+        "int8_bfloat16",
+        "int8_float16",
+        "int8_float32"
+      ]
+    },
+    "4. faster-whisper (load + transkripsi)": {
+      "status": "PASS",
+      "model": "large-v3-turbo",
+      "device": "cuda",
+      "compute_type": "float16",
+      "load_seconds": 2.2,
+      "load_errors": [],
+      "audio_seconds": 10.0,
+      "runs": [
+        {
+          "run": 1,
+          "seconds": 14.431,
+          "rtf": 1.443
+        },
+        {
+          "run": 2,
+          "seconds": 0.235,
+          "rtf": 0.023
+        }
+      ],
+      "vram_used_mb_before": 910,
+      "vram_used_mb_after": 2565,
+      "transcript": "Today we will discuss speech recognition. The acoustic model maps audio features to phonem and word error rate measures to"
+    }
+  }
+}

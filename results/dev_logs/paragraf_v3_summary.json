@@ -1,0 +1,68 @@
+{
+  "config": {
+    "sample_rate": 16000,
+    "chunk_ms": 100,
+    "input_device": null,
+    "hop_s": 1.0,
+    "max_buffer_s": 15.0,
+    "trim_after_s": 10.0,
+    "silence_keep_s": 1.5,
+    "prompt_chars": 200,
+    "overlap_tol_s": 0.5,
+    "model_name": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "language": "en",
+    "beam_size": 1,
+    "use_vad": true,
+    "vad_min_silence_ms": 500
+  },
+  "n_updates": 46,
+  "infer_seconds": {
+    "n": 45,
+    "mean": 0.212,
+    "median": 0.23,
+    "p95": 0.281,
+    "max": 0.289
+  },
+  "rtf": {
+    "n": 45,
+    "mean": 0.042,
+    "median": 0.035,
+    "p95": 0.092,
+    "max": 0.172
+  },
+  "backlog_seconds": {
+    "n": 45,
+    "mean": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+  },
+  "buffer_seconds": {
+    "n": 45,
+    "mean": 6.07,
+    "median": 6.0,
+    "p95": 11.112,
+    "max": 13.0
+  },
+  "fraction_updates_faster_than_hop": 1.0,
+  "first_partial_latency_seconds": 1.387,
+  "word_display_latency_seconds": {
+    "n": 96,
+    "mean": 0.659,
+    "median": 0.655,
+    "p95": 1.618,
+    "max": 1.928
+  },
+  "word_commit_latency_seconds": {
+    "n": 96,
+    "mean": 1.645,
+    "median": 1.671,
+    "p95": 2.633,
+    "max": 2.94
+  },
+  "dropped_chunks": 0,
+  "overflows": 0,
+  "transcript": "Speech recognition converts spoken language into text and a streaming system must do this while the speaker is still talking, which means the audio is processed in small chunks. The acoustic model's sweet score is chunked against possible phonemes. The language model choose the most likely words and the decoder combines this scores into a transcript that is updated every second. In practice, background noise fast speech, and unfamiliar technical terms make the text harder what error rate measures how many words are wrong. Thank you. Especially when I'm not sure how many words are wrong."
+}
