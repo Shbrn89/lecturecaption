@@ -1,7 +1,7 @@
 # LectureCaption
 
 Caption langsung untuk kuliah berbahasa Inggris. Pengenalan suara berjalan lokal (faster-whisper,
-model large-v3-turbo) tanpa API eksternal. Final Project COMP6822001 Speech Recognition.
+model large-v3-turbo) tanpa API eksternal. Final Project Speech Recognition.
 
 ## Menjalankan (Windows PowerShell, Python 3.10 sampai 3.12)
 ```powershell
